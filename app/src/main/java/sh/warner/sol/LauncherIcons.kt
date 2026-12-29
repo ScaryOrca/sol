@@ -1,0 +1,40 @@
+package sh.warner.sol
+
+enum class LauncherIconOption(
+    val key: String,
+    val iconRes: Int,
+    val label: String,
+) {
+    MAIL("mail", R.drawable.ic_option_mail, "Mail"),
+    MAIL_OUTLINE("mail_outline", R.drawable.ic_option_mail_outline, "Mail Outline"),
+    MAIL_OPEN("mail_open", R.drawable.ic_option_mail_open, "Open Mail"),
+    MAIL_INBOX("mail_inbox", R.drawable.ic_option_mail_inbox, "Inbox"),
+    MAPS("maps", R.drawable.ic_option_maps, "Maps"),
+    ROBOT("robot", R.drawable.ic_option_robot, "Robot"),
+    ROBOT_HEAD("robot_head", R.drawable.ic_option_robot_head, "Robot Head"),
+    ROBOT_BOT("robot_bot", R.drawable.ic_option_robot_bot, "Bot"),
+    BROWSER("browser", R.drawable.ic_option_browser, "Browser"),
+    PHONE("phone", R.drawable.ic_option_phone, "Phone"),
+    MESSAGES("messages", R.drawable.ic_option_messages, "Messages"),
+    CAMERA("camera", R.drawable.ic_option_camera, "Camera"),
+    PHOTOS("photos", R.drawable.ic_option_photos, "Photos"),
+    CALENDAR("calendar", R.drawable.ic_option_calendar, "Calendar"),
+    CLOCK("clock", R.drawable.ic_option_clock, "Clock"),
+    MUSIC("music", R.drawable.ic_option_music, "Music"),
+    VIDEO("video", R.drawable.ic_option_video, "Video"),
+    FILES("files", R.drawable.ic_option_files, "Files"),
+    CONTACTS("contacts", R.drawable.ic_option_contacts, "Contacts"),
+    NOTES("notes", R.drawable.ic_option_notes, "Notes"),
+    CALCULATOR("calculator", R.drawable.ic_option_calculator, "Calculator"),
+    SETTINGS("settings", R.drawable.ic_option_settings, "Settings"),
+    WEATHER("weather", R.drawable.ic_option_weather, "Weather"),
+    GAMES("games", R.drawable.ic_option_games, "Games"),
+    SHOPPING("shopping", R.drawable.ic_option_shopping, "Shopping"),
+    ;
+
+    companion object {
+        private val byKey = entries.associateBy { it.key }
+
+        fun fromKey(key: String?): LauncherIconOption? = key?.let { byKey[it] }
+    }
+}
