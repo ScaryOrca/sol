@@ -31,7 +31,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Then press Home and choose **sol**, or open the launcher, long-press the home screen, and use **Set as default launcher**.
 
-[![Add sol to Obtainium](docs/obtainium-badge.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ScaryOrca/sol)
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ScaryOrca/sol"><img src="docs/obtainium-badge.png" alt="Add sol to Obtainium" width="180" height="70"></a>
 
 ## Releases
 
