@@ -11,6 +11,13 @@ the latest GrapheneOS.
 - Change app icons
 - Change app labels
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/screenshot-1.png" alt="sol home screen" width="260">
+  <img src="docs/screenshots/screenshot-2.png" alt="sol app drawer" width="260">
+</p>
+
 ## Build
 
 ```bash
