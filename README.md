@@ -29,4 +29,29 @@ app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Then press Home and choose **Kotlin Launcher**, or open the launcher, long-press the home screen, and use **Set as default launcher**.
+Then press Home and choose **sol**, or open the launcher, long-press the home screen, and use **Set as default launcher**.
+
+## Releases
+
+Pushing a tag like `v0.1.0` runs the Release workflow, builds a release APK, and
+publishes it on GitHub with a SHA-256 checksum.
+
+For consistent release signing, add these repository secrets (Settings → Secrets
+and variables → Actions):
+
+- `SIGNING_KEYSTORE_BASE64` — base64-encoded release keystore (`.jks`)
+- `SIGNING_STORE_PASSWORD`
+- `SIGNING_KEY_ALIAS`
+- `SIGNING_KEY_PASSWORD`
+
+Generate a keystore and its base64 value with:
+
+```bash
+keytool -genkeypair -v -keystore sol-release.jks -alias sol \
+  -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 sol-release.jks
+```
+
+If `SIGNING_KEYSTORE_BASE64` is not set, the workflow falls back to debug signing
+so releases still build, but updates built from different runs will not install
+over each other.

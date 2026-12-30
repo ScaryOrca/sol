@@ -3,6 +3,11 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val solVersionName = System.getenv("SOL_VERSION_NAME") ?: "0.1.0"
+val solVersionCode = System.getenv("SOL_VERSION_CODE")?.toIntOrNull() ?: 1
+val releaseKeystorePath = System.getenv("SOL_KEYSTORE_PATH")
+val hasReleaseSigning = !releaseKeystorePath.isNullOrBlank() && file(releaseKeystorePath).exists()
+
 android {
     namespace = "sh.warner.sol"
     compileSdk = 37
@@ -12,13 +17,29 @@ android {
         applicationId = "sh.warner.sol"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = solVersionCode
+        versionName = solVersionName
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseKeystorePath!!)
+                storePassword = System.getenv("SOL_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SOL_KEY_ALIAS")
+                keyPassword = System.getenv("SOL_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 
