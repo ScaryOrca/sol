@@ -29,11 +29,21 @@ fun openAppInfo(context: Context, app: AppEntry) {
 }
 
 fun uninstallApp(context: Context, app: AppEntry) {
-    val intent = Intent(
-        Intent.ACTION_DELETE,
-        Uri.fromParts("package", app.packageName, null),
-    )
-    startSafely(context, intent, "Unable to uninstall ${app.label}")
+    val packageUri = Uri.fromParts("package", app.packageName, null)
+    val uninstallIntent = Intent(Intent.ACTION_UNINSTALL_PACKAGE, packageUri).apply {
+        putExtra(Intent.EXTRA_RETURN_RESULT, false)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    val launched = runCatching {
+        context.startActivity(uninstallIntent)
+        true
+    }.getOrDefault(false)
+    if (!launched) {
+        val deleteIntent = Intent(Intent.ACTION_DELETE, packageUri).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        startSafely(context, deleteIntent, "Unable to uninstall ${app.label}")
+    }
 }
 
 fun changeWallpaper(context: Context) {
