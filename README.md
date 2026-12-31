@@ -1,5 +1,9 @@
 # sol
 
+[![Build & Test](https://github.com/ScaryOrca/sol/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ScaryOrca/sol/actions/workflows/ci.yml)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **sol** (ScaryOrca's Launcher) is my personal launcher. It does very little, but
 it's the only launcher that works exactly how I want it to work. Only tested on
 the latest GrapheneOS.
